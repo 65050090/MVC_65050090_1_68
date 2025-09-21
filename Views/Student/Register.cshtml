@@ -1,0 +1,30 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Student Register";
+}
+<h2>ลงทะเบียนนักศึกษา</h2>
+
+@if (TempData["ok"] != null)
+{
+    <div class="alert alert-success">@TempData["ok"]</div>
+}
+
+<form method="post" asp-action="Register">
+  <div class="mb-2">
+    <label class="form-label">รหัสผู้สมัคร (8 หลัก, ตัวแรกไม่เป็น 0)</label>
+    <input name="candidateId" class="form-control" pattern="[1-9][0-9]{7}" required />
+  </div>
+  <div class="mb-2">
+    <label class="form-label">ชื่อ</label>
+    <input name="firstName" class="form-control" required />
+  </div>
+  <div class="mb-2">
+    <label class="form-label">นามสกุล</label>
+    <input name="lastName" class="form-control" required />
+  </div>
+  <div class="mb-2">
+    <label class="form-label">อีเมล</label>
+    <input name="email" type="email" class="form-control" required />
+  </div>
+  <button class="btn btn-primary">บันทึก</button>
+</form>

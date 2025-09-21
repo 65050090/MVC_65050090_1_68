@@ -1,0 +1,36 @@
+@using JobFair.Models
+@{
+    Layout = "_Layout";
+    var job = ViewBag.Job as Job;
+    var isCoop = job?.JobType == JobType.Coop;
+}
+
+<h2>สมัครงาน: @job?.Title (@(isCoop ? "สหกิจ" : "ปกติ"))</h2>
+
+<form asp-action="@(isCoop ? "ApplyCoop" : "ApplyRegular")" method="post" class="mt-3">
+    <input type="hidden" name="JobId" value="@job?.JobId" />
+
+    <div class="mb-2">
+        <label class="form-label">รหัสผู้สมัคร (8 หลัก)</label>
+        <input name="CandidateId" class="form-control" required pattern="[1-9][0-9]{7}" />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">อีเมล</label>
+        <input name="Email" type="email" class="form-control" required />
+    </div>
+
+    <div class="mb-2">
+        <label class="form-label">หมายเหตุ (ถ้ามี)</label>
+        <textarea name="Note" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">ยืนยันสมัคร</button>
+</form>
+
+<div class="text-danger mt-2">
+    @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+    {
+        <div>@err.ErrorMessage</div>
+    }
+</div>

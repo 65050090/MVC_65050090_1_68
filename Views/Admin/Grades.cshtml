@@ -1,0 +1,38 @@
+@model IEnumerable<JobFair.Models.Candidate>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Admin - Grades";
+}
+<h2>กรอกเกรดผู้สมัคร</h2>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>รหัส</th>
+      <th>ชื่อ</th>
+      <th>อีเมล</th>
+      <th>สถานะ</th>
+      <th>เกรด</th>
+      <th>บันทึก</th>
+    </tr>
+  </thead>
+  <tbody>
+@foreach (var c in Model)
+{
+  <tr>
+    <td>@c.CandidateId</td>
+    <td>@c.FirstName @c.LastName</td>
+    <td>@c.Email</td>
+    <td>@(c.Status == JobFair.Models.CandidateStatus.Studying ? "กำลังศึกษา" : "จบแล้ว")</td>
+    <td>
+      <form method="post" asp-action="SaveGrade" class="d-flex gap-2">
+        <input type="hidden" name="candidateId" value="@c.CandidateId" />
+        <input name="grade" value="@c.Grade" class="form-control" />
+        <button class="btn btn-primary btn-sm">บันทึก</button>
+      </form>
+    </td>
+    <td></td>
+  </tr>
+}
+  </tbody>
+</table>

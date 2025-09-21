@@ -1,0 +1,29 @@
+@model IEnumerable<JobFair.Models.Job>
+@{
+    Layout = "_Layout";
+}
+<h2>ตำแหน่งงานที่เปิดรับ</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ชื่อตำแหน่ง</th>
+            <th>บริษัท</th>
+            <th>ประเภท</th>
+            <th>ปิดรับ</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var j in Model)
+{
+    <tr>
+        <td>@j.Title</td>
+        <td>@j.Company?.Name</td>
+        <td>@(j.JobType == JobFair.Models.JobType.Coop ? "สหกิจ" : "ปกติ")</td>
+        <td>@j.Deadline.ToString("yyyy-MM-dd")</td>
+        <td><a class="btn btn-primary btn-sm" href="@Url.Action("Details","Jobs", new { id=j.JobId })">รายละเอียด/สมัคร</a></td>
+    </tr>
+}
+    </tbody>
+</table>

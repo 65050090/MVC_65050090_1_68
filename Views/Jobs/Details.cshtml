@@ -1,0 +1,18 @@
+@model JobFair.Models.Job
+@{
+    Layout = "_Layout";
+}
+<h2>@Model.Title</h2>
+<p><strong>บริษัท:</strong> @Model.Company?.Name</p>
+<p><strong>ประเภท:</strong> @(Model.JobType==JobFair.Models.JobType.Coop ? "สหกิจ" : "ปกติ")</p>
+<p><strong>ปิดรับ:</strong> @Model.Deadline.ToString("yyyy-MM-dd")</p>
+<p>@Model.Description</p>
+
+@if (Model.IsOpen)
+{
+    <a class="btn btn-success" href="@Url.Action("Apply","Applications", new { jobId = Model.JobId })">สมัครงาน</a>
+}
+else
+{
+    <div class="alert alert-secondary">ปิดรับสมัครแล้ว</div>
+}
